@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Colectivo Iconnical y Colectivo Azcapaltin articulan memoria editorial, fiscalización documental y notas técnicas semanales para la Sierra Alta y el distrito manganesífero.">
+  <title>INFORME TÉCNICO N.° 0001 — Colectivo Iconnical · Sierra Alta de Hidalgo</title>
+  <link rel="stylesheet" href="../assets/css/informe-onu-sierra.css">
+  <style>
+    :root {
+      --bg-piedra: #F6F4EF;
+      --bg-tarjeta: #FFFFFF;
+      --azul-pizarra: #142B3B;
+      --verde-bosque: #234E44;
+      --tierra-manganeso: #8C4A27;
+      --texto-principal: #1E2428;
+      --texto-secundario: #4E5861;
+      --borde-suave: #DED9CE;
+      --bg-sintesis: #F0EDE6;
+      --bg-pauta: #FAF8F3;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-piedra);
+      color: var(--texto-principal);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .contenedor-informe {
+      max-width: 820px;
+      margin: 0 auto;
+      background-color: var(--bg-tarjeta);
+      border-left: 1px solid var(--borde-suave);
+      border-right: 1px solid var(--borde-suave);
+      min-height: 100vh;
+    }
+
+    /* Motivo geométrico lineal CSS puro inspirado en el bordado tradicional de la Sierra de Hidalgo */
+    .franja-textil-serrana {
+      height: 10px;
+      width: 100%;
+      background-color: var(--azul-pizarra);
+      background-image:
+        linear-gradient(135deg, var(--tierra-manganeso) 25%, transparent 25%),
+        linear-gradient(225deg, var(--tierra-manganeso) 25%, transparent 25%),
+        linear-gradient(45deg, var(--verde-bosque) 25%, transparent 25%),
+        linear-gradient(315deg, var(--verde-bosque) 25%, var(--bg-piedra) 25%);
+      background-position: 10px 0, 10px 0, 0 0, 0 0;
+      background-size: 20px 10px;
+      background-repeat: repeat-x;
+      border-bottom: 1px solid var(--azul-pizarra);
+    }
+
+    /* Barra superior institucional */
+    .encabezado-institucional {
+      background-color: var(--azul-pizarra);
+      color: #FFFFFF;
+      padding: 0.75rem 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .encabezado-institucional .marca-colectivo {
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .encabezado-institucional .submarca-territorio {
+      color: #D5DFE5;
+      font-size: 0.74rem;
+    }
+
+    /* Zona Superior Capturable (Screenshot-Ready: diseñada para encuadrar limpia en primeros ~620-680px) */
+    .zona-capturable {
+      padding: 1.25rem 1.25rem 1.35rem;
+      border-bottom: 2px solid var(--azul-pizarra);
+      background-color: var(--bg-tarjeta);
+    }
+
+    .cintillo-metadatos {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.75rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.75rem;
+      color: var(--texto-secundario);
+    }
+
+    .folio-documento {
+      background-color: var(--azul-pizarra);
+      color: #FFFFFF;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .etiqueta-eje {
+      background-color: var(--verde-bosque);
+      color: #FFFFFF;
+      padding: 0.2rem 0.55rem;
+      border-radius: 2px;
+    }
+
+    .fecha-documento {
+      color: var(--tierra-manganeso);
+      font-weight: 700;
+    }
+
+    .titular-principal {
+      margin: 0 0 0.75rem 0;
+      font-size: clamp(1.45rem, 3.8vw, 2.05rem);
+      line-height: 1.2;
+      font-weight: 700;
+      color: var(--azul-pizarra);
+      letter-spacing: -0.01em;
+    }
+
+    .bajada-nutgraf {
+      margin: 0 0 1rem 0;
+      font-size: clamp(0.98rem, 2.2vw, 1.1rem);
+      line-height: 1.5;
+      color: #2B333A;
+      border-left: 3px solid var(--tierra-manganeso);
+      padding-left: 0.85rem;
+    }
+
+    /* Caja de Síntesis Ejecutiva */
+    .sintesis-ejecutiva {
+      background-color: var(--bg-sintesis);
+      border: 1px solid var(--borde-suave);
+      border-left: 4px solid var(--verde-bosque);
+      padding: 0.9rem 1rem;
+      border-radius: 2px;
+    }
+
+    .sintesis-encabezado {
+      margin: 0 0 0.55rem 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--verde-bosque);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sintesis-lista {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      line-height: 1.48;
+      color: var(--texto-principal);
+    }
+
+    .sintesis-lista li {
+      margin-bottom: 0.4rem;
+    }
+
+    .sintesis-lista li:last-child {
+      margin-bottom: 0;
+    }
+
+    .etiqueta-estado {
+      display: inline-block;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.1rem 0.35rem;
+      border-radius: 2px;
+      background-color: #EFE2D8;
+      color: var(--tierra-manganeso);
+      border: 1px solid #D9BFA9;
+      vertical-align: middle;
+    }
+
+    /* Navegación contextual */
+    .barra-navegacion {
+      padding: 0.6rem 1.25rem;
+      background-color: #FAF9F6;
+      border-bottom: 1px solid var(--borde-suave);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .barra-navegacion a {
+      color: var(--azul-pizarra);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .barra-navegacion a:hover {
+      text-decoration: underline;
+      color: var(--tierra-manganeso);
+    }
+
+    .territorio-pill {
+      color: var(--texto-secundario);
+      font-size: 0.76rem;
+    }
+
+    /* Cuerpo editorial */
+    .cuerpo-informe {
+      padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .cuerpo-informe h2 {
+      font-size: clamp(1.18rem, 2.6vw, 1.38rem);
+      color: var(--azul-pizarra);
+      margin: 1.75rem 0 0.75rem 0;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--borde-suave);
+      line-height: 1.3;
+    }
+
+    .cuerpo-informe h2:first-of-type {
+      margin-top: 0;
+    }
+
+    .cuerpo-informe p {
+      margin: 0 0 1rem 0;
+      font-size: 1rem;
+      color: var(--texto-principal);
+    }
+
+    /* Ranura Multimedia (Estilizada para cuando se descomente) */
+    .modulo-multimedia {
+      margin: 1.5rem 0;
+      padding: 0.75rem;
+      background-color: var(--bg-piedra);
+      border: 1px solid var(--borde-suave);
+      border-radius: 2px;
+    }
+
+    .modulo-multimedia img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--borde-suave);
+    }
+
+    .modulo-multimedia figcaption {
+      margin-top: 0.6rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--texto-secundario);
+    }
+
+    .modulo-multimedia .credito-licencia {
+      display: block;
+      margin-top: 0.25rem;
+      font-size: 0.73rem;
+      color: var(--verde-bosque);
+      font-weight: 600;
+    }
+
+    /* Tablas responsivas sin scroll horizontal de página */
+    .tabla-envoltura {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 1.25rem 0 1.5rem;
+      border: 1px solid var(--borde-suave);
+      border-radius: 2px;
+    }
+
+    .tabla-tecnica {
+      width: 100%;
+      min-width: 540px;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.85rem;
+      text-align: left;
+    }
+
+    .tabla-tecnica thead {
+      background-color: var(--azul-pizarra);
+      color: #FFFFFF;
+    }
+
+    .tabla-tecnica th {
+      padding: 0.65rem 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      border-bottom: 2px solid var(--tierra-manganeso);
+    }
+
+    .tabla-tecnica td {
+      padding: 0.65rem 0.8rem;
+      border-bottom: 1px solid var(--borde-suave);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    .tabla-tecnica tbody tr:nth-child(even) {
+      background-color: #FAF9F6;
+    }
+
+    /* Espacio Patrocinado Ético */
+    .espacio-patrocinado {
+      margin: 1.75rem 0;
+      padding: 1rem 1.1rem;
+      background-color: var(--bg-pauta);
+      border: 1px dashed #B8B0A0;
+      border-left: 4px solid var(--tierra-manganeso);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .etiqueta-pauta {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--tierra-manganeso);
+      background-color: #F2E8DF;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+      margin-bottom: 0.45rem;
+    }
+
+    .espacio-patrocinado p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--texto-secundario);
+    }
+
+    /* Lista de fuentes y trazabilidad */
+    .bloque-fuentes {
+      margin-top: 1.75rem;
+      padding: 1rem 1.1rem;
+      background-color: #F9F8F5;
+      border: 1px solid var(--borde-suave);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.84rem;
+    }
+
+    .bloque-fuentes h3 {
+      margin: 0 0 0.6rem 0;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--azul-pizarra);
+    }
+
+    .bloque-fuentes ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      line-height: 1.5;
+      color: var(--texto-secundario);
+    }
+
+    .bloque-fuentes li {
+      margin-bottom: 0.45rem;
+    }
+
+    .bloque-fuentes li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Pie institucional */
+    .pie-institucional {
+      background-color: var(--azul-pizarra);
+      color: #E2E8EC;
+      padding: 1.25rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .pie-institucional a {
+      color: #FFFFFF;
+      text-decoration: underline;
+    }
+
+    .pie-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    @media (min-width: 640px) {
+      .zona-capturable {
+        padding: 1.65rem 2rem 1.5rem;
+      }
+      .cuerpo-informe {
+        padding: 1.75rem 2rem 2.25rem;
+      }
+      .encabezado-institucional,
+      .barra-navegacion,
+      .pie-institucional {
+        padding-left: 2rem;
+        padding-right: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="contenedor-informe">
+    <div class="franja-textil-serrana" aria-hidden="true"></div>
+
+    <header class="encabezado-institucional">
+      <span class="marca-colectivo">Colectivo Iconnical</span>
+      <span class="submarca-territorio">Sierra Alta de Hidalgo · Distrito Manganesífero</span>
+    </header>
+
+    <nav class="barra-navegacion" aria-label="Navegación principal">
+      <a href="../index.html">&larr; Volver al índice del Semanario</a>
+      <span class="territorio-pill">Alcance: Tepehuacán · Molango · Lolotla · Xochicoatlán · Tlanchinol</span>
+    </nav>
+
+    <main>
+      <!-- ZONA SUPERIOR CAPTURABLE (SCREENSHOT-READY: ~620-680 px verticales) -->
+      <section class="zona-capturable" aria-labelledby="titular-principal">
+        <div class="cintillo-metadatos">
+          <span class="folio-documento">INFORME TÉCNICO N.° 0001</span>
+          <span class="fecha-documento">04/12/2026</span>
+          <span class="etiqueta-eje">Territorio y Minería</span>
+        </div>
+
+        <h1 id="titular-principal" class="titular-principal">
+          Semanario de Colectivo Iconnical y Azcapaltin proyecta la Sierra Alta y distrito manganesífero
+        </h1>
+
+        <p class="bajada-nutgraf">
+          Colectivo Iconnical y Colectivo Azcapaltin articulan memoria editorial, fiscalización documental y notas técnicas semanales para la Sierra Alta y el distrito manganesífero, priorizando portadas aptas para captura y transparencia frente a pauta comercial.
+        </p>
+
+        <aside class="sintesis-ejecutiva" aria-label="Síntesis ejecutiva">
+          <div class="sintesis-encabezado">
+            <span>Síntesis Ejecutiva · Datos Clave</span>
+            <span>Madurez: Listo para maquetar</span>
+          </div>
+          <ul class="sintesis-lista">
+            <li>
+              <strong>Antecedente editorial (2015–2017):</strong> Periodo de publicación previa del proyecto en formato PDF <span class="etiqueta-estado">[POR VERIFICAR]</span> como base de memoria documental regional.
+            </li>
+            <li>
+              <strong>Arquitectura en 7 bloques:</strong> Diseño modular con síntesis ejecutiva encuadrada en los primeros 650 px verticales para lectura móvil rápida y captura limpia en mensajería comunitaria.
+            </li>
+            <li>
+              <strong>Ciclo operativo semanal en 5 fases:</strong> Verificación mínima con 2 fuentes los lunes, maquetación móvil (360–414 px) los miércoles, publicación los jueves y difusión viernes a domingo.
+            </li>
+          </ul>
+        </aside>
+      </section>
+
+      <!-- CUERPO DEL INFORME TÉCNICO -->
+      <article class="cuerpo-informe">
+        <!-- RANURA MULTIMEDIA PREPARADA PARA EDICIÓN MANUAL (Descomentar para activar)
+        <figure class="modulo-multimedia">
+          <img src="../assets/img/mapas-y-graficos/nota-0001-portada.jpg" alt="Mapa territorial de los municipios de la Sierra Alta de Hidalgo y el distrito manganesífero: Tepehuacán de Guerrero, Molango de Escamilla, Lolotla, Xochicoatlán y Tlanchinol" loading="lazy">
+          <figcaption>
+            <strong>Figura 1.1:</strong> Cobertura territorial inicial del semanario técnico en la Sierra Alta de Hidalgo y el distrito manganesífero.
+            <span class="credito-licencia">Fuente: Archivo cartográfico Colectivo Iconnical / Licencia Creative Commons CC BY-SA 4.0 (Placeholder para edición manual).</span>
+          </figcaption>
+        </figure>
+        -->
+
+        <h2>1. Contexto territorial y articulación institucional</h2>
+        <p>
+          El proyecto editorial es fundado y dirigido por Mauro Brian Ulisses Corona Márquez, vinculando el trabajo de <strong>Colectivo Iconnical</strong> y <strong>Colectivo Azcapaltin</strong> (también identificado como Lugar de Hormigas / Red Azcapaltin) en la Sierra Alta de Hidalgo y el distrito manganesífero, con cobertura focalizada en Tepehuacán de Guerrero, Molango de Escamilla, Lolotla, Xochicoatlán y Tlanchinol.
+        </p>
+        <p>
+          A diferencia de la línea estética de fiscalización documental utilizada por Colectivo Azcapaltin, Iconnical adopta un lenguaje sobrio de informe técnico multilateral con arraigo cultural serranohidalguense. En comunidades con conectividad móvil intermitente donde la información circula mediante capturas de pantalla en mensajería y boca a boca, la ligereza del código y la nitidez del encabezado superior resultan determinantes.
+        </p>
+
+        <h2>2. Arquitectura editorial en 7 bloques y protocolo semanal</h2>
+        <p>
+          De acuerdo con el <em>Manual Operativo Editorial Ecosistema Digital Regional</em>, cada Nota Técnica Ampliada se estructura en siete componentes estandarizados: (1) cintillo y metadatos de control, (2) titular de 9 a 14 palabras y bajada de 25 a 35 palabras, (3) caja de síntesis ejecutiva dentro de los primeros 650 px verticales, (4) contexto territorial, (5) análisis técnico o tabla comparativa, (6) implicación práctica comunitaria y (7) cierre con fuentes verificables y separación explícita de pauta.
+        </p>
+
+        <div class="tabla-envoltura" role="region" aria-label="Protocolo semanal de producción editorial" tabindex="0">
+          <table class="tabla-tecnica">
+            <thead>
+              <tr>
+                <th>Fase</th>
+                <th>Ventana operativa</th>
+                <th>Actividad y estándar de control</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Fase 1</strong></td>
+                <td>Lunes</td>
+                <td>Selección temática y verificación documental con al menos dos fuentes respaldadas.</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 2</strong></td>
+                <td>Martes</td>
+                <td>Redacción modular separando hechos confirmados de datos marcados como <span class="etiqueta-estado">[POR VERIFICAR]</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 3</strong></td>
+                <td>Miércoles</td>
+                <td>Maquetación HTML5 ligera y prueba visual de captura en pantallas móviles (360–414 px) y escritorio.</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 4</strong></td>
+                <td>Jueves</td>
+                <td>Revisión de trazabilidad, commit en repositorio de GitHub y publicación en portal estático.</td>
+              </tr>
+              <tr>
+                <td><strong>Fase 5</strong></td>
+                <td>Viernes a domingo</td>
+                <td>Distribución en Facebook, X (<code>@ulyxxes</code>) y nodos comunitarios locales.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ESPACIO PATROCINADO ÉTICO SEPARADO DEL CONTENIDO EDITORIAL -->
+        <aside class="espacio-patrocinado" aria-label="Espacio patrocinado semanal">
+          <span class="etiqueta-pauta">Espacio Patrocinado Semanal · Aliado de Edición</span>
+          <p>
+            <strong>Ranura disponible para aliado regional o proyecto local:</strong> Este espacio está reservado exclusivamente para difusión comercial o institucional alineada a la edición semanal, manteniendo estricta separación visual y editorial respecto al análisis periodístico. <em>(Aliados comerciales y tarifas reales: <span class="etiqueta-estado">[SIN FUENTE EN CHAT]</span>).</em>
+          </p>
+        </aside>
+
+        <h2>3. Implicación práctica y seguimiento editorial</h2>
+        <p>
+          Para habitantes, autoridades comunitarias y actores locales de Hidalgo, el formato de nota técnica ampliada traduce asuntos complejos sobre minería, presupuesto, gestión pública, medio ambiente y cultura en piezas verificables, escaneables y fáciles de reenviar completas en una sola captura de pantalla.
+        </p>
+        <p>
+          Para evaluar el desempeño de cada entrega sin recurrir a métricas superficiales, el protocolo contempla monitorear cuatro indicadores clave: alcance geográfico local en la región, tasa de guardados y compartidos, tasa de clics (CTR) en enlaces o banners de edición y velocidad de propagación durante las primeras 24 horas posteriores a la publicación.
+        </p>
+
+        <section class="bloque-fuentes" aria-labelledby="titulo-fuentes">
+          <h3 id="titulo-fuentes">Repositorio de fuentes, respaldo y control

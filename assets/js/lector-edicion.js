@@ -1,0 +1,1 @@
+// Interacciones ligeras de lectura
